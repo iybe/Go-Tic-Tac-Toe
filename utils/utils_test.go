@@ -192,3 +192,207 @@ func TestGetSliceCopy(t *testing.T) {
 		})
 	}
 }
+
+func TestValidateWinRow(t *testing.T) {
+	tests := []struct {
+		name      string
+		positions []types.PositionStatus
+		player    types.PositionStatus
+		expected  bool
+	}{
+		{
+			name: "Player 1 wins row on 3x3 board",
+			positions: []types.PositionStatus{
+				types.P_EMPTY, types.P_EMPTY, types.P_EMPTY,
+				types.P_1, types.P_1, types.P_1,
+				types.P_EMPTY, types.P_EMPTY, types.P_EMPTY,
+			},
+			player:   types.P_1,
+			expected: true,
+		},
+		{
+			name: "Player 2 wins row on 4x4 board",
+			positions: []types.PositionStatus{
+				types.P_2, types.P_2, types.P_2, types.P_2,
+				types.P_EMPTY, types.P_EMPTY, types.P_EMPTY, types.P_EMPTY,
+				types.P_EMPTY, types.P_EMPTY, types.P_EMPTY, types.P_EMPTY,
+				types.P_EMPTY, types.P_EMPTY, types.P_EMPTY, types.P_EMPTY,
+			},
+			player:   types.P_2,
+			expected: true,
+		},
+		{
+			name: "No win on 3x3 board",
+			positions: []types.PositionStatus{
+				types.P_1, types.P_2, types.P_1,
+				types.P_2, types.P_1, types.P_2,
+				types.P_2, types.P_1, types.P_2,
+			},
+			player:   types.P_1,
+			expected: false,
+		},
+		{
+			name: "No win on 4x4 board",
+			positions: []types.PositionStatus{
+				types.P_1, types.P_2, types.P_1, types.P_2,
+				types.P_2, types.P_1, types.P_2, types.P_1,
+				types.P_1, types.P_2, types.P_1, types.P_2,
+				types.P_2, types.P_1, types.P_2, types.P_1,
+			},
+			player:   types.P_1,
+			expected: false,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			result := validateWinRow(tt.player, tt.positions)
+			if result != tt.expected {
+				t.Errorf("expected %v, got %v", tt.expected, result)
+			}
+		})
+	}
+}
+
+func TestValidateWinColumn(t *testing.T) {
+	tests := []struct {
+		name      string
+		positions []types.PositionStatus
+		player    types.PositionStatus
+		expected  bool
+	}{
+		{
+			name: "Player 1 wins column on 3x3 board",
+			positions: []types.PositionStatus{
+				types.P_1, types.P_EMPTY, types.P_EMPTY,
+				types.P_1, types.P_EMPTY, types.P_EMPTY,
+				types.P_1, types.P_EMPTY, types.P_EMPTY,
+			},
+			player:   types.P_1,
+			expected: true,
+		},
+		{
+			name: "Player 2 wins column on 4x4 board",
+			positions: []types.PositionStatus{
+				types.P_2, types.P_EMPTY, types.P_EMPTY, types.P_EMPTY,
+				types.P_2, types.P_EMPTY, types.P_EMPTY, types.P_EMPTY,
+				types.P_2, types.P_EMPTY, types.P_EMPTY, types.P_EMPTY,
+				types.P_2, types.P_EMPTY, types.P_EMPTY, types.P_EMPTY,
+			},
+			player:   types.P_2,
+			expected: true,
+		},
+		{
+			name: "No win on 3x3 board",
+			positions: []types.PositionStatus{
+				types.P_1, types.P_2, types.P_1,
+				types.P_2, types.P_1, types.P_2,
+				types.P_2, types.P_1, types.P_2,
+			},
+			player:   types.P_1,
+			expected: false,
+		},
+		{
+			name: "No win on 4x4 board",
+			positions: []types.PositionStatus{
+				types.P_1, types.P_2, types.P_1, types.P_2,
+				types.P_2, types.P_1, types.P_2, types.P_1,
+				types.P_1, types.P_2, types.P_1, types.P_2,
+				types.P_2, types.P_1, types.P_2, types.P_1,
+			},
+			player:   types.P_1,
+			expected: false,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			result := validateWinColumn(tt.player, tt.positions)
+			if result != tt.expected {
+				t.Errorf("expected %v, got %v", tt.expected, result)
+			}
+		})
+	}
+}
+
+func TestValidateWinDiagonal(t *testing.T) {
+	tests := []struct {
+		name      string
+		positions []types.PositionStatus
+		player    types.PositionStatus
+		expected  bool
+	}{
+		{
+			name: "Player 1 wins main diagonal on 3x3 board",
+			positions: []types.PositionStatus{
+				types.P_1, types.P_EMPTY, types.P_EMPTY,
+				types.P_EMPTY, types.P_1, types.P_EMPTY,
+				types.P_EMPTY, types.P_EMPTY, types.P_1,
+			},
+			player:   types.P_1,
+			expected: true,
+		},
+		{
+			name: "Player 2 wins anti-diagonal on 3x3 board",
+			positions: []types.PositionStatus{
+				types.P_EMPTY, types.P_EMPTY, types.P_2,
+				types.P_EMPTY, types.P_2, types.P_EMPTY,
+				types.P_2, types.P_EMPTY, types.P_EMPTY,
+			},
+			player:   types.P_2,
+			expected: true,
+		},
+		{
+			name: "Player 1 wins main diagonal on 4x4 board",
+			positions: []types.PositionStatus{
+				types.P_1, types.P_EMPTY, types.P_EMPTY, types.P_EMPTY,
+				types.P_EMPTY, types.P_1, types.P_EMPTY, types.P_EMPTY,
+				types.P_EMPTY, types.P_EMPTY, types.P_1, types.P_EMPTY,
+				types.P_EMPTY, types.P_EMPTY, types.P_EMPTY, types.P_1,
+			},
+			player:   types.P_1,
+			expected: true,
+		},
+		{
+			name: "Player 2 wins anti-diagonal on 4x4 board",
+			positions: []types.PositionStatus{
+				types.P_EMPTY, types.P_EMPTY, types.P_EMPTY, types.P_2,
+				types.P_EMPTY, types.P_EMPTY, types.P_2, types.P_EMPTY,
+				types.P_EMPTY, types.P_2, types.P_EMPTY, types.P_EMPTY,
+				types.P_2, types.P_EMPTY, types.P_EMPTY, types.P_EMPTY,
+			},
+			player:   types.P_2,
+			expected: true,
+		},
+		{
+			name: "No win on 3x3 board",
+			positions: []types.PositionStatus{
+				types.P_1, types.P_2, types.P_1,
+				types.P_2, types.P_1, types.P_2,
+				types.P_2, types.P_1, types.P_2,
+			},
+			player:   types.P_1,
+			expected: false,
+		},
+		{
+			name: "No win on 4x4 board",
+			positions: []types.PositionStatus{
+				types.P_1, types.P_2, types.P_1, types.P_2,
+				types.P_2, types.P_1, types.P_2, types.P_1,
+				types.P_1, types.P_2, types.P_1, types.P_2,
+				types.P_2, types.P_1, types.P_2, types.P_2,
+			},
+			player:   types.P_1,
+			expected: false,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			result := validateWinDiagonal(tt.player, tt.positions)
+			if result != tt.expected {
+				t.Errorf("expected %v, got %v", tt.expected, result)
+			}
+		})
+	}
+}

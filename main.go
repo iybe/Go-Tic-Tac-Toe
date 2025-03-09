@@ -7,8 +7,9 @@ import (
 )
 
 func main() {
-	p := player.CreatePlayer()
+	boardSize := 4
+	p := player.CreatePlayer(boardSize)
 	o := opponent.CreateOpponent()
-	b := board.CreateBoard(p, o)
+	b := board.CreateBoard(p, o, boardSize)
 	b.Start()
 }

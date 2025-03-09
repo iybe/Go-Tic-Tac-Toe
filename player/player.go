@@ -2,19 +2,25 @@ package player
 
 import (
 	"fmt"
+	"os"
+	"os/exec"
 	"tic-tac-toe/types"
 )
 
 type Player struct {
+	BoardSize int
 }
 
-func CreatePlayer() *Player {
-	return &Player{}
+func CreatePlayer(boardSize int) *Player {
+	return &Player{
+		BoardSize: boardSize,
+	}
 }
 
 func (p *Player) CanPlay(positions []types.PositionStatus) (positionChosen int) {
+	clearTerminal()
 	fmt.Println("Sua vez de jogar!")
-	printBoard(positions)
+	printBoard(positions, p.BoardSize)
 
 	for {
 		fmt.Print("Digite a posição escolhida: ")
@@ -30,22 +36,56 @@ func (p *Player) CanPlay(positions []types.PositionStatus) (positionChosen int) 
 }
 
 func isValid(positions []types.PositionStatus, positionChosen int) bool {
-	if !(positionChosen >= 0 && positionChosen <= types.SIZE_BOARD-1) {
+	if !(positionChosen >= 0 && positionChosen < len(positions)) {
 		return false
 	}
 	return positions[positionChosen] == types.P_EMPTY
 }
 
-func printBoard(positions []types.PositionStatus) {
-	for i := 0; i < 3; i++ {
-		pos1 := i * 3
-		pos2 := (i * 3) + 1
-		pos3 := (i * 3) + 2
-		s1 := convertPositionStatus(positions[pos1])
-		s2 := convertPositionStatus(positions[pos2])
-		s3 := convertPositionStatus(positions[pos3])
-		fmt.Printf("( %s | %s | %s )   ( %d | %d | %d )\n", s1, s2, s3, pos1, pos2, pos3)
+func clearTerminal() {
+	cmd := exec.Command("clear")
+	cmd.Stdout = os.Stdout
+	cmd.Run()
+}
+
+func printBoard(positions []types.PositionStatus, boardSize int) {
+	for i := 0; i < boardSize; i++ {
+		for j := 0; j < boardSize; j++ {
+			pos := i*boardSize + j
+			s := convertPositionStatus(positions[pos])
+			if j < boardSize-1 {
+				fmt.Printf(" %s |", s)
+			} else {
+				fmt.Printf(" %s ", s)
+			}
+		}
+		fmt.Print("    ")
+		for j := 0; j < boardSize; j++ {
+			pos := i*boardSize + j
+			if j < boardSize-1 {
+				fmt.Printf("%2d |", pos)
+			} else {
+				fmt.Printf("%2d ", pos)
+			}
+		}
+		if i < boardSize-1 {
+			fmt.Println("\n" + generateSeparator(boardSize) + "    " + generateSeparator(boardSize))
+		} else {
+			fmt.Println()
+		}
 	}
+}
+
+func generateSeparator(boardSize int) string {
+	separator := ""
+	for i := 0; i < boardSize; i++ {
+		if i < boardSize-1 {
+			separator += "---+"
+		} else {
+			separator += "---"
+		}
+	}
+	return separator
 }
 
 func convertPositionStatus(t types.PositionStatus) string {

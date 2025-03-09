@@ -7,7 +7,10 @@ import (
 	"tic-tac-toe/utils"
 )
 
-const N_BEST_SCORES = 2
+const (
+	N_BEST_SCORES = 2
+	MAX_DEPTH     = 9
+)
 
 var pOpponent = types.P_2
 
@@ -28,7 +31,7 @@ func (o *Opponent) CanPlay(positions []types.PositionStatus) (positionChosen int
 
 	for _, pos := range utils.GetValidPositions(positions) {
 		newPositions := simulatePlay(pos, pOpponent, positions)
-		score := minimax(newPositions, 0, false)
+		score := minimax(newPositions, 0, false, -999999, 999999)
 		scorePositions = append(scorePositions, ScorePosition{Score: score, Position: pos})
 	}
 
@@ -49,13 +52,17 @@ func (o *Opponent) CanPlay(positions []types.PositionStatus) (positionChosen int
 	return chosen.Position
 }
 
-func minimax(positions []types.PositionStatus, depth int, isMaximizing bool) int {
-	//quando aumentar o tamanho alterar esse 10
+func minimax(positions []types.PositionStatus, depth int, isMaximizing bool, alpha int, beta int) int {
+	if depth >= MAX_DEPTH {
+		return evaluateBoard(positions)
+	}
+
+	fator := len(positions) + 1
 	if utils.IsWin(pOpponent, positions) {
-		return 10 - depth
+		return fator - depth
 	}
 	if utils.IsWin(utils.GetOtherPlayer(pOpponent), positions) {
-		return depth - 10
+		return depth - fator
 	}
 	if utils.IsTie(positions) {
 		return 0
@@ -65,9 +72,13 @@ func minimax(positions []types.PositionStatus, depth int, isMaximizing bool) int
 		bestScore := -999999
 		for _, pos := range utils.GetValidPositions(positions) {
 			newPositions := simulatePlay(pos, pOpponent, positions)
-			score := minimax(newPositions, depth+1, false)
+			score := minimax(newPositions, depth+1, false, alpha, beta)
 			if score > bestScore {
 				bestScore = score
+			}
+			alpha = max(alpha, score)
+			if beta <= alpha {
+				break
 			}
 		}
 		return bestScore
@@ -75,17 +86,40 @@ func minimax(positions []types.PositionStatus, depth int, isMaximizing bool) int
 		bestScore := 999999
 		for _, pos := range utils.GetValidPositions(positions) {
 			newPositions := simulatePlay(pos, utils.GetOtherPlayer(pOpponent), positions)
-			score := minimax(newPositions, depth+1, true)
+			score := minimax(newPositions, depth+1, true, alpha, beta)
 			if score < bestScore {
 				bestScore = score
+			}
+			beta = min(beta, score)
+			if beta <= alpha {
+				break
 			}
 		}
 		return bestScore
 	}
 }
 
+func evaluateBoard(positions []types.PositionStatus) int {
+	// Função de avaliação simples que retorna 0 para estados intermediários
+	return 0
+}
+
 func simulatePlay(positionChosen int, player types.PositionStatus, positions []types.PositionStatus) []types.PositionStatus {
 	copyArray := utils.GetSliceCopy(positions)
 	copyArray[positionChosen] = player
 	return copyArray
+}
+
+func max(a, b int) int {
+	if a > b {
+		return a
+	}
+	return b
+}
+
+func min(a, b int) int {
+	if a < b {
+		return a
+	}
+	return b
 }

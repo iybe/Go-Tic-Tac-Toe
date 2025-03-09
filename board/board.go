@@ -16,9 +16,9 @@ type Board struct {
 	ClosingMessage string
 }
 
-func CreateBoard(player *player.Player, opponent *opponent.Opponent) *Board {
+func CreateBoard(player *player.Player, opponent *opponent.Opponent, boardSize int) *Board {
 	return &Board{
-		Positions: initializePositions(),
+		Positions: initializePositions(boardSize),
 		Status:    types.WAITING_P1,
 		Player:    player,
 		Opponent:  opponent,
@@ -63,10 +63,12 @@ func (b *Board) updatePositions(positionChosen int, s types.PositionStatus) {
 	b.Positions[positionChosen] = s
 }
 
-func initializePositions() []types.PositionStatus {
+func initializePositions(boardSize int) []types.PositionStatus {
 	var positions []types.PositionStatus
 
-	for i := 0; i < types.SIZE_BOARD; i++ {
+	qtdPositions := boardSize * boardSize
+
+	for i := 0; i < qtdPositions; i++ {
 		positions = append(positions, types.P_EMPTY)
 	}
 

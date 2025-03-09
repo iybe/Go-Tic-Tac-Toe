@@ -50,8 +50,7 @@ go test ./...
 ## Futuras Funcionalidades
 
 - [X] Melhorar a lógica do oponente para torná-lo desafiador.
-- [ ] Adicionar suporte para diferentes tamanhos de tabuleiro (ex: 4x4, 5x5).
-- [ ] Reemprimir ao inves de imprimir novamente no terminal.
+- [X] Adicionar suporte para diferentes tamanhos de tabuleiro (ex: 4x4, 5x5).
 - [ ] Adicionar menu.
 - [ ] Adicionar níveis de dificuldade para o oponente.
 - [ ] Permitir que dois jogadores humanos joguem entre si em localhost.
