@@ -1,8 +1,8 @@
 package board
 
 import (
+	"go-tic-tac-toe/types"
 	"testing"
-	"tic-tac-toe/types"
 )
 
 func TestInitializePositions(t *testing.T) {

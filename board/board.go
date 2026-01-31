@@ -2,10 +2,10 @@ package board
 
 import (
 	"fmt"
-	"tic-tac-toe/opponent"
-	"tic-tac-toe/player"
-	"tic-tac-toe/types"
-	"tic-tac-toe/utils"
+	"go-tic-tac-toe/opponent"
+	"go-tic-tac-toe/player"
+	"go-tic-tac-toe/types"
+	"go-tic-tac-toe/utils"
 )
 
 type Board struct {

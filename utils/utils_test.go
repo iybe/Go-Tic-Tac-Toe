@@ -1,8 +1,8 @@
 package utils
 
 import (
+	"go-tic-tac-toe/types"
 	"testing"
-	"tic-tac-toe/types"
 )
 
 func TestIsTie(t *testing.T) {

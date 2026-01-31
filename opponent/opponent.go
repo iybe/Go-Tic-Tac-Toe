@@ -1,10 +1,10 @@
 package opponent
 
 import (
+	"go-tic-tac-toe/types"
+	"go-tic-tac-toe/utils"
 	"math/rand"
 	"sort"
-	"tic-tac-toe/types"
-	"tic-tac-toe/utils"
 )
 
 const (

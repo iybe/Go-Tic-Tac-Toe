@@ -1,8 +1,8 @@
 package utils
 
 import (
+	"go-tic-tac-toe/types"
 	"math"
-	"tic-tac-toe/types"
 )
 
 func IsTie(positions []types.PositionStatus) bool {

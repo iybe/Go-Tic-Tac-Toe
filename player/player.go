@@ -2,9 +2,9 @@ package player
 
 import (
 	"fmt"
+	"go-tic-tac-toe/types"
 	"os"
 	"os/exec"
-	"tic-tac-toe/types"
 )
 
 type Player struct {

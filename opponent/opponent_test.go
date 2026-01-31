@@ -1,8 +1,8 @@
 package opponent
 
 import (
+	"go-tic-tac-toe/types"
 	"testing"
-	"tic-tac-toe/types"
 )
 
 func TestMinimax(t *testing.T) {

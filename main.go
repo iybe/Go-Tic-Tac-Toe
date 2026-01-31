@@ -1,9 +1,9 @@
 package main
 
 import (
-	"tic-tac-toe/board"
-	"tic-tac-toe/opponent"
-	"tic-tac-toe/player"
+	"go-tic-tac-toe/board"
+	"go-tic-tac-toe/opponent"
+	"go-tic-tac-toe/player"
 )
 
 func main() {

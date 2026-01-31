@@ -1,8 +1,8 @@
 package player
 
 import (
+	"go-tic-tac-toe/types"
 	"testing"
-	"tic-tac-toe/types"
 )
 
 func TestIsValid(t *testing.T) {

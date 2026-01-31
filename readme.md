@@ -1,5 +1,5 @@
 
-# Tic-Tac-Toe
+# Go-Tic-Tac-Toe
 
 Este é um projeto de um jogo da velha (Tic-Tac-Toe) implementado em Go. O jogo permite que um jogador humano jogue contra um oponente controlado pelo computador.
 
